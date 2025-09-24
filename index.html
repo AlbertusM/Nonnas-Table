@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonna's Table - Authentic Italian Cuisine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #006633;
+            --accent-gold: #d4af37;
+            --dark-navy: #1a1a2e;
+            --warm-white: #faf9f6;
+            --text-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --overlay-dark: rgba(26, 26, 46, 0.8);
+        }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Open Sans', sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* Navigation */
+    .navbar {
+        background: var(--dark-navy) !important;
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--accent-gold) !important;
+        text-transform: none;
+    }
+
+    .navbar-nav .nav-link {
+        color: var(--text-light) !important;
+        font-weight: 400;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        position: relative;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.9rem;
+    }
+
+    .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 50%;
+        background: var(--accent-gold);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .navbar-nav .nav-link:hover::after {
+        width: 100%;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: var(--accent-gold) !important;
+    }
+
+    /* Hero Section - Forty Style */
+    .hero-section {
+        height: 100vh;
+        background: linear-gradient(var(--overlay-dark), var(--overlay-dark)),
+                    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="%23c8102e"/><path d="M0,400 Q300,200 600,400 T1200,400 V800 H0 Z" fill="rgba(255,255,255,0.1)"/><circle cx="200" cy="200" r="80" fill="rgba(255,255,255,0.05)"/><circle cx="800" cy="300" r="120" fill="rgba(255,255,255,0.03)"/><circle cx="1000" cy="150" r="60" fill="rgba(255,255,255,0.08)"/></svg>');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 5rem;
+        font-weight: 300;
+        color: var(--text-light);
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8rem;
+        color: var(--accent-gold);
+        margin-bottom: 1rem;
+        font-weight: 300;
+        font-style: italic;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        line-height: 1.8;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, var(--primary-color), #e01e37);
+        border: none;
+        color: white;
+        padding: 15px 40px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary-custom::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-primary-custom:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(200, 16, 46, 0.4);
+        color: white;
+    }
+
+    .btn-outline-custom {
+        border: 2px solid var(--accent-gold);
+        color: var(--accent-gold);
+        background: transparent;
+        padding: 13px 38px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 0;
+        transition: all 0.3s ease;
+        margin-left: 1rem;
+    }
+
+    .btn-outline-custom:hover {
+        background: var(--accent-gold);
+        color: var(--dark-navy);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Grid Section - Forty Style */
+    .grid-section {
+        padding: 0;
+        background: var(--warm-white);
+    }
+
+    .grid-item {
+        position: relative;
+        overflow: hidden;
+        min-height: 400px;
+        display: flex;
+        align-items: end;
+        background-size: cover;
+        background-position: center;
+        transition: all 0.5s ease;
+        cursor: pointer;
+    }
+
+    .grid-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%);
+        transition: all 0.3s ease;
+    }
+
+    .grid-item:hover::before {
+        background: linear-gradient(to bottom, rgba(200, 16, 46, 0.3) 0%, rgba(0,0,0,0.9) 100%);
+    }
+
+    .grid-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        color: white;
+        width: 100%;
+    }
+
+    .grid-item h3 {
+        font-size: 1.8rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+        color: var(--accent-gold);
+    }
+
+    .grid-item p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+        opacity: 0.9;
+    }
+
+    .grid-item:hover {
+        transform: scale(1.02);
+    }
+
+    /* About Section */
+    .about-section {
+        padding: 100px 0;
+        background: var(--dark-navy);
+        color: var(--text-light);
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        font-weight: 300;
+        color: var(--accent-gold);
+        margin-bottom: 2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 2px;
+        background: var(--primary-color);
+    }
+
+    .about-content {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+        opacity: 0.9;
+    }
+
+    .stats-section {
+        padding: 80px 0;
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 300;
+    }
+
+    /* Menu Section */
+    .menu-section {
+        padding: 100px 0;
+        background: var(--warm-white);
+    }
+
+    .menu-category {
+        margin-bottom: 4rem;
+    }
+
+    .menu-category h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .menu-category h3::after {
+        content: '❋';
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--accent-gold);
+        font-size: 1.2rem;
+    }
+
+    .menu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(200, 16, 46, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .menu-item:hover {
+        padding-left: 1rem;
+        background: rgba(200, 16, 46, 0.02);
+    }
+
+    .menu-details h5 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .menu-description {
+        color: #666;
+        font-size: 1rem;
+        line-height: 1.5;
+        font-style: italic;
+    }
+
+    .menu-price {
+        color: var(--primary-color);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-left: 2rem;
+        white-space: nowrap;
+    }
+
+    /* Contact Section */
+    .contact-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        color: white;
+        position: relative;
+    }
+
+    .contact-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.06)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .contact-info {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .contact-item {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .contact-item i {
+        color: var(--accent-gold);
+        margin-bottom: 1rem;
+    }
+
+    .contact-item h5 {
+        margin-bottom: 1rem;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--dark-navy);
+        color: var(--text-light);
+        padding: 3rem 0;
+        text-align: center;
+    }
+
+    .social-icons {
+        margin-bottom: 2rem;
+    }
+
+    .social-icons a {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        color: var(--accent-gold);
+        border: 2px solid var(--accent-gold);
+        border-radius: 50%;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .social-icons a:hover {
+        background: var(--accent-gold);
+        color: var(--dark-navy);
+        transform: translateY(-3px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+        }
+        
+        .btn-outline-custom {
+            margin-left: 0;
+            margin-top: 1rem;
+        }
+        
+        .grid-item {
+            min-height: 300px;
+        }
+        
+        .menu-item {
+            flex-direction: column;
+        }
+        
+        .menu-price {
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+    }
+
+    /* Animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+    }
+
+    .fade-in-up.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .floating {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+</style>
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Nonna's Table</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <h1 class="hero-title floating">Nonna's Table</h1>
+                    <p class="hero-subtitle">Autentica Cucina Italiana</p>
+                    <p class="hero-description">Experience the authentic taste of Italy with recipes passed down through generations. From handmade pasta to wood-fired pizzas, every dish tells a story of tradition, passion, and family.</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary-custom">View Menu</a>
+                        <a href="#contact" class="btn btn-outline-custom">Reserve Table</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Grid Section - Forty Style -->
+<section class="grid-section">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-6">
+                <div class="grid-item" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 600 400&quot;><rect width=&quot;600&quot; height=&quot;400&quot; fill=&quot;%23c8102e&quot;/><path d=&quot;M50,200 Q200,100 350,200 T550,200&quot; stroke=&quot;%23d4af37&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot;/><circle cx=&quot;100&quot; cy=&quot;150&quot; r=&quot;30&quot; fill=&quot;rgba(255,255,255,0.1)&quot;/><circle cx=&quot;450&quot; cy=&quot;250&quot; r=&quot;40&quot; fill=&quot;rgba(255,255,255,0.08)&quot;/><text x=&quot;300&quot; y=&quot;220&quot; text-anchor=&quot;middle&quot; font-size=&quot;24&quot; fill=&quot;white&quot; font-family=&quot;serif&quot;>Handmade Pasta</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Fresh Pasta</h3>
+                        <p>Made daily with the finest Italian flour and farm-fresh eggs, our pasta captures the essence of traditional Italian cuisine.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="grid-item" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 600 400&quot;><rect width=&quot;600&quot; height=&quot;400&quot; fill=&quot;%23006633&quot;/><circle cx=&quot;300&quot; cy=&quot;200&quot; r=&quot;80&quot; fill=&quot;%23d4af37&quot;/><circle cx=&quot;300&quot; cy=&quot;200&quot; r=&quot;60&quot; fill=&quot;%23c8102e&quot;/><text x=&quot;300&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; font-size=&quot;20&quot; fill=&quot;white&quot; font-family=&quot;serif&quot;>Wood Fired</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Wood-Fired Pizza</h3>
+                        <p>Our authentic Neapolitan pizzas are crafted in our traditional wood-fired oven, creating the perfect crispy yet tender crust.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="grid-item" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 600 400&quot;><rect width=&quot;600&quot; height=&quot;400&quot; fill=&quot;%231a1a2e&quot;/><rect x=&quot;100&quot; y=&quot;100&quot; width=&quot;400&quot; height=&quot;200&quot; rx=&quot;20&quot; fill=&quot;%23d4af37&quot;/><text x=&quot;300&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; font-size=&quot;22&quot; fill=&quot;%231a1a2e&quot; font-family=&quot;serif&quot;>Italian Wines</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Italian Wines</h3>
+                        <p>Explore our extensive collection of Italian wines, carefully selected from renowned vineyards across Tuscany, Piedmont, and Veneto.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="grid-item" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 600 400&quot;><rect width=&quot;600&quot; height=&quot;400&quot; fill=&quot;%23c8102e&quot;/><path d=&quot;M100,300 Q200,150 300,300 T500,300&quot; stroke=&quot;%23d4af37&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/><circle cx=&quot;150&quot; cy=&quot;180&quot; r=&quot;25&quot; fill=&quot;rgba(255,255,255,0.2)&quot;/><circle cx=&quot;450&quot; cy=&quot;180&quot; r=&quot;25&quot; fill=&quot;rgba(255,255,255,0.2)&quot;/><text x=&quot;300&quot; y=&quot;220&quot; text-anchor=&quot;middle&quot; font-size=&quot;24&quot; fill=&quot;white&quot; font-family=&quot;serif&quot;>Desserts</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Traditional Desserts</h3>
+                        <p>End your meal with our authentic Italian desserts, from creamy tiramisu to fresh cannoli, all made using family recipes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="section-title fade-in-up">Our Story</h2>
+                <div class="about-content fade-in-up">
+                    <p class="mb-4">Founded in 1952 by Nonna Maria Rossi, our restaurant has been a cornerstone of authentic Italian cuisine for over seven decades. What began as a small trattoria serving traditional Tuscan dishes has grown into a beloved dining destination, yet our commitment to authentic flavors and family traditions remains unchanged.</p>
+                    <p class="mb-4">Every recipe in our kitchen has been carefully preserved and passed down through four generations of the Rossi family. From our handmade pasta crafted daily to our signature sauces simmered for hours, we honor the time-tested techniques that make Italian cuisine truly extraordinary.</p>
+                    <p>When you dine with us, you're not just enjoying a meal—you're becoming part of our extended family, sharing in traditions that connect us to the rolling hills of Tuscany and the warm hospitality of Italy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-item fade-in-up">
+                    <span class="stat-number">70+</span>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item fade-in-up">
+                    <span class="stat-number">150+</span>
+                    <div class="stat-label">Italian Wines</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item fade-in-up">
+                    <span class="stat-number">4</span>
+                    <div class="stat-label">Generations</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item fade-in-up">
+                    <span class="stat-number">50K+</span>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section id="menu" class="menu-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="section-title fade-in-up">La Nostra Menu</h2>
+                
+                <!-- Antipasti -->
+                <div class="menu-category fade-in-up">
+                    <h3>Antipasti</h3>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Antipasto della Casa</h5>
+                            <p class="menu-description">Selection of Italian cured meats, artisanal cheeses, marinated vegetables, and olives</p>
+                        </div>
+                        <div class="menu-price">€18</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Bruschetta Pomodoro</h5>
+                            <p class="menu-description">Grilled bread topped with fresh tomatoes, basil, garlic, and extra virgin olive oil</p>
+                        </div>
+                        <div class="menu-price">€12</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Carpaccio di Manzo</h5>
+                            <p class="menu-description">Thinly sliced raw beef with arugula, capers, and Parmigiano-Reggiano</p>
+                        </div>
+                        <div class="menu-price">€16</div>
+                    </div>
+                </div>
+
+                <!-- Primi Piatti -->
+                <div class="menu-category fade-in-up">
+                    <h3>Primi Piatti</h3>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Spaghetti Carbonara</h5>
+                            <p class="menu-description">House-made spaghetti with guanciale, eggs, Pecorino Romano, and black pepper</p>
+                        </div>
+                        <div class="menu-price">€16</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Risotto ai Porcini</h5>
+                            <p class="menu-description">Creamy Arborio rice with porcini mushrooms and Parmigiano-Reggiano</p>
+                        </div>
+                        <div class="menu-price">€19</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Lasagne della Nonna</h5>
+                            <p class="menu-description">Traditional layered pasta with Bolognese sauce, béchamel, and three cheeses</p>
+                        </div>
+                        <div class="menu-price">€18</div>
+                    </div>
+                </div>
+
+                <!-- Secondi Piatti -->
+                <div class="menu-category fade-in-up">
+                    <h3>Secondi Piatti</h3>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Osso Buco alla Milanese</h5>
+                            <p class="menu-description">Braised veal shanks in white wine with vegetables, served with saffron risotto</p>
+                        </div>
+                        <div class="menu-price">€32</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Branzino in Crosta di Sale</h5>
+                            <p class="menu-description">Mediterranean sea bass baked in sea salt crust with herbs and lemon</p>
+                        </div>
+                        <div class="menu-price">€28</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Bistecca alla Fiorentina</h5>
+                            <p class="menu-description">Grilled T-bone steak with rosemary, garlic, and extra virgin olive oil (for 2 people)</p>
+                        </div>
+                        <div class="menu-price">€65</div>
+                    </div>
+                </div>
+
+                <!-- Pizza -->
+                <div class="menu-category fade-in-up">
+                    <h3>Pizze Napoletane</h3>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Margherita D.O.P.</h5>
+                            <p class="menu-description">San Marzano tomatoes, mozzarella di bufala, fresh basil, extra virgin olive oil</p>
+                        </div>
+                        <div class="menu-price">€14</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Quattro Stagioni</h5>
+                            <p class="menu-description">Tomato, mozzarella, mushrooms, artichokes, ham, and olives</p>
+                        </div>
+                        <div class="menu-price">€17</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Diavola</h5>
+                            <p class="menu-description">Tomato, mozzarella, spicy salami, and chili peppers</p>
+                        </div>
+                        <div class="menu-price">€16</div>
+                    </div>
+                </div>
+
+                <!-- Dolci -->
+                <div class="menu-category fade-in-up">
+                    <h3>Dolci</h3>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Tiramisù della Casa</h5>
+                            <p class="menu-description">Traditional layered dessert with mascarpone, coffee, and cocoa</p>
+                        </div>
+                        <div class="menu-price">€8</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Panna Cotta ai Frutti di Bosco</h5>
+                            <p class="menu-description">Silky vanilla custard with mixed berry compote</p>
+                        </div>
+                        <div class="menu-price">€7</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-details">
+                            <h5>Cannoli Siciliani</h5>
+                            <p class="menu-description">Crispy pastry shells filled with sweet ricotta and chocolate chips</p>
+                        </div>
+                        <div class="menu-price">€9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="grid-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title" style="color: var(--text-dark);">La Nostra Galleria</h2>
+                <p class="lead" style="color: var(--text-dark);">Experience the warmth and elegance of our restaurant</p>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <div class="grid-item" style="min-height: 350px; background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 350&quot;><rect width=&quot;400&quot; height=&quot;350&quot; fill=&quot;%23c8102e&quot;/><circle cx=&quot;200&quot; cy=&quot;175&quot; r=&quot;80&quot; fill=&quot;%23d4af37&quot;/><text x=&quot;200&quot; y=&quot;185&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;white&quot; font-family=&quot;serif&quot;>Dining Room</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Elegant Dining</h3>
+                        <p>Our warm and inviting dining room creates the perfect atmosphere for any occasion.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="grid-item" style="min-height: 350px; background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 350&quot;><rect width=&quot;400&quot; height=&quot;350&quot; fill=&quot;%23006633&quot;/><rect x=&quot;100&quot; y=&quot;100&quot; width=&quot;200&quot; height=&quot;150&quot; rx=&quot;15&quot; fill=&quot;%23d4af37&quot;/><text x=&quot;200&quot; y=&quot;185&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;%23006633&quot; font-family=&quot;serif&quot;>Open Kitchen</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Open Kitchen</h3>
+                        <p>Watch our skilled chefs prepare your meal with passion and expertise in our open kitchen.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="grid-item" style="min-height: 350px; background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 350&quot;><rect width=&quot;400&quot; height=&quot;350&quot; fill=&quot;%231a1a2e&quot;/><circle cx=&quot;150&quot; cy=&quot;120&quot; r=&quot;30&quot; fill=&quot;%23d4af37&quot;/><circle cx=&quot;250&quot; cy=&quot;200&quot; r=&quot;40&quot; fill=&quot;%23c8102e&quot;/><text x=&quot;200&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;white&quot; font-family=&quot;serif&quot;>Wine Cellar</text></svg>');">
+                    <div class="grid-content">
+                        <h3>Wine Cellar</h3>
+                        <p>Explore our extensive wine cellar featuring over 150 carefully selected Italian wines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5">
+                <h2 class="section-title text-white">Contact Us</h2>
+                <p class="lead">Prenota il tuo tavolo per un'esperienza indimenticabile</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="contact-info">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                                <h5>Location</h5>
+                                <p>Via Roma 123<br>Florence, Italy 50100</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-item">
+                                <i class="fas fa-phone fa-2x"></i>
+                                <h5>Reservations</h5>
+                                <p>+39 055 123 4567<br>info@nonnastable.it</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-item">
+                                <i class="fas fa-clock fa-2x"></i>
+                                <h5>Hours</h5>
+                                <p>Tue-Sun: 12:00 - 15:00<br>18:00 - 23:00<br><small>Closed Mondays</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <a href="tel:+390551234567" class="btn btn-primary-custom btn-lg me-3">Call Now</a>
+                            <a href="mailto:info@nonnastable.it" class="btn btn-outline-custom btn-lg">Email Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="social-icons">
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+            <a href="#" title="Yelp"><i class="fab fa-yelp"></i></a>
+        </div>
+        <p class="mb-0">&copy; 2024 Nonna's Table. All rights reserved. | Authentic Italian cuisine since 1952</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Navbar background change on scroll
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(26, 26, 46, 0.98)';
+            navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.2)';
+        } else {
+            navbar.style.background = 'var(--dark-navy)';
+            navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+        }
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    // Observe all fade-in-up elements
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Counter animation for stats
+    function animateCounter(element, target, duration) {
+        let start = 0;
+        const increment = target / (duration / 16);
+        const timer = setInterval(() => {
+            start += increment;
+            if (start >= target) {
+                element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(start) + (element.textContent.includes('+') ? '+' : '');
+            }
+        }, 16);
+    }
+
+    // Animate stats when in view
+    const statsObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const number = entry.target.querySelector('.stat-number');
+                const target = parseInt(number.textContent);
+                animateCounter(number, target, 2000);
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-item').forEach(el => {
+        statsObserver.observe(el);
+    });
+
+    // Menu item hover effects
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(10px)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    });
+
+    // Grid item click effects
+    document.querySelectorAll('.grid-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const content = this.querySelector('.grid-content');
+            content.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                content.style.transform = 'scale(1)';
+            }, 200);
+        });
+    });
+</script>
+
+</body>
+</html>
